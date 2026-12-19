@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>DAMIKULSTUDIOS — Creative Portfolio</title>
+
+<meta name="description"
+      content="Explore the interactive 3D portfolio of Dami Kul, AI creative specialist, graphic designer, video editor and cybersecurity student.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Anton&display=swap"
+      rel="stylesheet">
+
+<style>
+:root {
+  --red: #ff1636;
+  --white: #f7f7f7;
+  --black: #09090d;
+  --muted: #aaaab5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  overflow: hidden;
+}
+
+button, a {
+  font: inherit;
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+#room {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, #40101c, #09090d 75%);
+}
+
+#room canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 78% 52%, #400814, #09090d 56%);
+  transition: opacity .8s, visibility .8s;
+}
+
+#intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff06 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none;
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 6%;
+  z-index: 3;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span, .red {
+  color: var(--red);
+}
+
+.small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+  align-items: center;
+  padding: 110px 7% 100px;
+  position: relative;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ddd;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  box-shadow: 0 0 18px var(--red);
+}
+
+h1 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(62px, 9.6vw, 160px);
+  letter-spacing: -3px;
+  line-height: .99;
+  margin: 22px 0;
+  text-transform: uppercase;
+}
+
+.role {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #ddd;
+  line-height: 1.8;
+}
+
+.motto {
+  color: #b9b9c2;
+  font-size: 17px;
+  margin: 24px 0 32px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 20px 29px;
+  background: var(--red);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  border-radius: 5px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px #ff163650;
+}
+
+.secondary {
+  background: transparent;
+  color: #bbb;
+  padding: 15px;
+  font-size: 13px;
+}
+
+.secondary:hover {
+  color: white;
+}
+
+.portrait {
+  position: relative;
+  height: min(72vh, 800px);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 120px #ff163649;
+  z-index: -2;
+}
+
+.portrait::after {
+  content: "";
+  position: absolute;
+  width: 102%;
+  aspect-ratio: 1;
+  border: 1px solid #ff163666;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.portrait img {
+  width: 83%;
+  height: 92%;
+  object-fit: cover;
+  object-position: 60% center;
+  filter: grayscale(100%) contrast(1.1);
+  border-radius: 48% 48% 8px 8px;
+  mask-image: linear-gradient(black 78%, transparent);
+  -webkit-mask-image: linear-gradient(black 78%, transparent);
+}
+
+.portrait-label {
+  position: absolute;
+  bottom: 15%;
+  right: 0;
+  background: white;
+  color: black;
+  padding: 12px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+footer {
+  position: absolute;
+  bottom: 28px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.socials {
+  display: flex;
+  gap: 24px;
+}
+
+.socials a:hover {
+  color: var(--red);
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+#hud.active {
+  display: block;
+}
+
+#hud button, #hud nav {
+  pointer-events: auto;
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 5%;
+}
+
+.glass {
+  background: #111118cc;
+  border: 1px solid #ffffff25;
+  backdrop-filter: blur(16px);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+#navigation {
+  position: absolute;
+  bottom: 27px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: max-content;
+  max-width: 94vw;
+  flex-wrap: wrap;
+}
+
+#navigation button {
+  background: transparent;
+  padding: 11px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+#navigation button:hover {
+  background: var(--red);
+}
+
+#hint {
+  position: absolute;
+  top: 90px;
+  width: 100%;
+  text-align: center;
+  color: #ccc;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px black;
+}
+
+#tooltip {
+  position: fixed;
+  display: none;
+  pointer-events: none;
+  padding: 9px 15px;
+  background: var(--red);
+  color: white;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 5;
+}
+
+dialog {
+  width: min(620px, 92vw);
+  max-height: 83svh;
+  border: 1px solid #ffffff22;
+  border-top: 3px solid var(--red);
+  border-radius: 18px;
+  background: #121217;
+  color: white;
+  padding: clamp(22px, 5vw, 42px);
+  overflow: auto;
+}
+
+dialog::backdrop {
+  background: #000b;
+  backdrop-filter: blur(9px);
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: #ffffff12;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+dialog h2 {
+  font-size: clamp(29px, 6vw, 42px);
+  letter-spacing: -1.5px;
+  margin: 16px 0 20px;
+  line-height: 1.1;
+}
+
+dialog h3 {
+  margin-top: 25px;
+  font-size: 18px;
+}
+
+dialog p, dialog li {
+  color: #bdbdc8;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  background: #ffffff07;
+  border: 1px solid #ffffff14;
+  border-radius: 10px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+a.card:hover {
+  border-color: var(--red);
+  background: #ff163612;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tags span {
+  padding: 9px 13px;
+  background: #ff163612;
+  border: 1px solid #ff163646;
+  color: #ffacb8;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.profile {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center 38%;
+  border-radius: 12px;
+}
+
+@media(max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 90px 7% 90px;
+    gap: 12px;
+  }
+
+  .portrait {
+    grid-row: 1;
+    height: 34svh;
+    min-height: 230px;
+    width: min(78vw, 340px);
+    margin: auto;
+  }
+
+  .portrait::before {
+    width: 76%;
+  }
+
+  .portrait::after {
+    width: 90%;
+  }
+
+  .portrait img {
+    width: 75%;
+  }
+
+  .portrait-label {
+    font-size: 9px;
+  }
+
+  h1 {
+    font-size: clamp(65px, 15vw, 105px);
+    margin: 15px 0;
+  }
+
+  .motto {
+    margin: 16px 0 22px;
+  }
+
+  .role {
+    font-size: 11px;
+  }
+
+  .primary {
+    padding: 17px 23px;
+  }
+
+  footer {
+    position: relative;
+    padding-bottom: 20px;
+    font-size: 9px;
+  }
+
+  #navigation {
+    width: 94vw;
+    padding: 8px;
+    bottom: 15px;
+  }
+
+  #navigation button {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  #hint {
+    font-size: 11px;
+    padding: 0 20px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div id="room"></div>
+
+<section id="intro">
+
+<header>
+  <div class="logo">DK<span>.</span> STUDIOS</div>
+  <button class="secondary" data-panel="contact">
+    LET'S TALK ↗
+  </button>
+</header>
+
+<main class="hero">
+
+  <div class="hero-text">
+
+    <div class="eyebrow">
+      <span class="dot"></span>
+      CREATIVE PORTFOLIO
+    </div>
+
+    <h1>DAMIKUL<br>
+      <span class="red">STUDIOS.</span>
+    </h1>
+
+    <div class="role">
+      AI CREATIVE SPECIALIST<br>
+      VISUAL DESIGNER · CYBERSECURITY STUDENT
+    </div>
+
+    <p class="motto">“Sky is the starting point.”</p>
+
+    <button class="primary" id="enter">
+      ENTER MY ROOM <span>→</span>
+    </button>
+
+    <button class="secondary" data-panel="work">
+      View my work ↗
+    </button>
+
+  </div>
+
+  <div class="portrait">
+    <img src="portrait.jpg"
+         alt="Black and white portrait of Dami Kul">
+    <div class="portrait-label">DAMI KUL / 01</div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="socials">
+    <a href="https://x.com/damikul_"
+       target="_blank" rel="noopener">X ↗</a>
+    <a href="https://www.tiktok.com/@damikulstudios"
+       target="_blank" rel="noopener">TIKTOK ↗</a>
+    <a href="mailto:damikul1o@gmail.com">EMAIL ↗</a>
+  </div>
+  <div>© 2026 DK</div>
+</footer>
+
+</section>
+
+<div id="hud">
+
+  <div class="room-header">
+    <button id="home" class="glass logo">
+      DK<span>.</span>
+    </button>
+
+    <div>
+      <button id="lights" class="glass">
+        ☼ RGB
+      </button>
+
+      <button id="reset" class="glass">
+        ↻ Reset
+      </button>
+    </div>
+  </div>
+
+  <div id="hint">
+    Drag to rotate · Scroll or pinch to zoom · Select an object
+  </div>
+
+  <nav id="navigation" class="glass">
+    <button data-panel="about">About</button>
+    <button data-panel="work">Work</button>
+    <button data-panel="skills">Skills</button>
+    <button data-panel="experience">Experience</button>
+    <button data-panel="achievement">Awards</button>
+    <button data-panel="contact">Contact</button>
+    <button data-panel="resume">CV</button>
+  </nav>
+
+</div>
+
+<div id="tooltip"></div>
+
+<dialog id="panel">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div class="small red">DAMIKULSTUDIOS / PORTFOLIO</div>
+  <div id="content"></div>
+</dialog>
+
+<script>
+const videos = [
+  ["TikTok", "https://vt.tiktok.com/ZSGb2xHaB/"],
+  ["TikTok", "https://vt.tiktok.com/ZSGb2H266/"],
+  ["TikTok", "https://vt.tiktok.com/ZSGb27UVa/"],
+  ["X", "https://x.com/damikul_/status/2133205615451287571/video/1"],
+  ["X", "https://x.com/damikul_/status/2116230505553101290/video/1"],
+  ["X", "https://x.com/damikul_/status/2114611855972823504/video/1"],
+  ["X", "https://x.com/damikul_/status/2107588917625037304/video/1"],
+  ["X", "https://x.com/damikul_/status/2111776280182145128/video/1"],
+  ["X", "https://x.com/damikul_/status/2112606301964337325/video/1"]
+];
+
+const skills = [
+  "AI-Powered Content Creation",
+  "Graphic Design",
+  "Video Editing",
+  "AI Video Generation",
+  "Prompt Engineering",
+  "Motion Graphics",
+  "Visual Storytelling",
+  "Creative Direction",
+  "Social Media Content Creation",
+  "AI Tools & Workflow Automation",
+  "Branding & Visual Design",
+  "Cybersecurity Fundamentals",
+  "Image Editing & Manipulation"
+];
+
+const sections = {
+
+  about: `
+    <h2>Meet Dami Kul<span class="red">.</span></h2>
+
+    <img class="profile" src="portrait.jpg" alt="Dami Kul">
+
+    <p>I'm Dami Kul, the creative mind behind DAMIKULSTUDIOS —
+    a Nigerian AI creative specialist, graphic designer,
+    video editor and cybersecurity student.</p>
+
+    <p>I combine artificial intelligence, visual storytelling
+    and creative direction to transform ideas into compelling
+    digital experiences.</p>
+
+    <p>Alongside my creative journey, I'm studying cybersecurity
+    at AAUA, exploring the intersection of technology,
+    creativity and digital innovation.</p>
+
+    <h3 class="red">Sky is the starting point.</h3>
+    <p>Language: English</p>
+  `,
+
+  work: `
+    <h2>Selected work<span class="red">.</span></h2>
+
+    <p>Explore my featured videos across TikTok and X.
+    Select a project to watch it on its original platform.</p>
+
+    ${videos.map(([platform, url], i) => `
+      <a class="card" href="${url}"
+         target="_blank" rel="noopener">
+        <span>
+          <span class="red">▶</span>
+          &nbsp; Featured Video ${String(i+1).padStart(2,"0")}
+        </span>
+        <span>${platform} ↗</span>
+      </a>
+    `).join("")}
+
+    <h3>AI-Powered YouTube Content Creation</h3>
+
+    <p>2025 — Present<br>
+    Script development, AI-generated video, voiceovers,
+    graphic design and post-production.</p>
+
+    <h3>Graphic Design & Digital Branding</h3>
+
+    <p>2024 — Present<br>
+    Promotional graphics, social media visuals,
+    brand identities and AI-assisted creative assets.</p>
+  `,
+
+  skills: `
+    <h2>Creative arsenal<span class="red">.</span></h2>
+
+    <div class="tags">
+      ${skills.map(s => `<span>${s}</span>`).join("")}
+    </div>
+
+    <h3>Tools I work with</h3>
+
+    <div class="tags">
+      ${["ChatGPT","Claude","Gemini","Veo",
+         "ElevenLabs","CapCut"]
+         .map(s => `<span>${s}</span>`).join("")}
+    </div>
+
+    <h3>Training</h3>
+    <p>YouTube Automation, AI Content Creation
+    & Channel Management.</p>
+  `,
+
+  experience: `
+    <h2>My journey<span class="red">.</span></h2>
+
+    <div class="card">
+      <div>
+        <div class="small red">2025 — PRESENT</div>
+        <h3>AAUA</h3>
+        <p>Cybersecurity Student</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="small red">2023 — PRESENT</div>
+        <h3>Freelance Graphic Designer
+        & AI Creative Specialist</h3>
+
+        <p>Nigeria</p>
+
+        <p>Creating digital graphics, promotional designs,
+        social media visuals, branding materials and
+        AI-generated multimedia content.</p>
+
+        <p>Managing creative projects from concept
+        development through final delivery.</p>
+      </div>
+    </div>
+  `,
+
+  achievement: `
+    <h2>Milestones<span class="red">.</span></h2>
+
+    <div class="card">
+      <div>
+        <div class="small red">AI PLATFORM COLLABORATION</div>
+
+        <h3>Yapper</h3>
+
+        <p>I collaborated with Yapper, an AI-powered
+        content creation platform, to produce AI-generated
+        video content using generative AI tools.</p>
+
+        <p>I developed creative concepts and prompts
+        and received AI platform credits as compensation
+        for my work.</p>
+      </div>
+    </div>
+  `,
+
+  contact: `
+    <h2>Let's create<span class="red">.</span></h2>
+
+    <p>Have a creative project, collaboration
+    or opportunity in mind? Get in touch.</p>
+
+    <a class="card" href="mailto:damikul1o@gmail.com">
+      <span>damikul1o@gmail.com</span>
+      <span>↗</span>
+    </a>
+
+    <a class="card" href="https://x.com/damikul_"
+       target="_blank" rel="noopener">
+      <span>X · @damikul_</span>
+      <span>↗</span>
+    </a>
+
+    <a class="card"
+       href="https://www.tiktok.com/@damikulstudios"
+       target="_blank" rel="noopener">
+      <span>TikTok · @damikulstudios</span>
+      <span>↗</span>
+    </a>
+  `,
+
+  resume: `
+    <h2>My résumé<span class="red">.</span></h2>
+
+    <p>Explore my education, freelance experience,
+    creative projects and technical skills.</p>
+
+    <a class="primary" href="resume.pdf"
+       download="Dami-Kul-Resume.pdf">
+      DOWNLOAD CV ↓
+    </a>
+  `
+};
+
+const panel = document.getElementById("panel");
+
+function showPanel(name) {
+  if (!sections[name]) return;
+
+  document.getElementById("content").innerHTML =
+    sections[name];
+
+  panel.showModal();
+  panel.scrollTop = 0;
+}
+
+window.showPanel = showPanel;
+
+document.querySelectorAll("[data-panel]").forEach(button => {
+  button.addEventListener("click", () => {
+    showPanel(button.dataset.panel);
+  });
+});
+
+document.getElementById("close").onclick = () => panel.close();
+
+panel.addEventListener("click", event => {
+  if (event.target !== panel) return;
+
+  const rect = panel.getBoundingClientRect();
+
+  if (event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom) {
+    panel.close();
+  }
+});
+
+document.getElementById("enter").onclick = () => {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("hud").classList.add("active");
+
+  if (window.enterRoom) {
+    window.enterRoom();
+  } else {
+    document.getElementById("hint").textContent =
+      "Loading 3D room… You can also explore using the menu below.";
+  }
+};
+
+document.getElementById("home").onclick = () => {
+  document.getElementById("intro").classList.remove("hidden");
+  document.getElementById("hud").classList.remove("active");
+  document.getElementById("tooltip").style.display = "none";
+};
+</script>
+
+<script type="module">
+try {
+
+const THREE = await import("three");
+
+const { OrbitControls } =
+  await import("three/addons/controls/OrbitControls.js");
+
+const { RoundedBoxGeometry } =
+  await import("three/addons/geometries/RoundedBoxGeometry.js");
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  42, innerWidth / innerHeight, 0.1, 100
+);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true
+});
+
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+
+document.getElementById("room").appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+
+controls.enableDamping = true;
+controls.enablePan = false;
+controls.dampingFactor = .07;
+controls.minDistance = 5;
+controls.maxDistance = 32;
+controls.minPolarAngle = .43;
+controls.maxPolarAngle = 1.48;
+controls.minAzimuthAngle = -.18;
+controls.maxAzimuthAngle = 1.73;
+controls.target.set(0, 1.4, 0);
+
+const WHITE = 0xf3f3f5;
+const RED = 0xff1235;
+const BLACK = 0x111117;
+const DARK = 0x24242e;
+
+const interactables = [];
+const leds = [];
+
+function material(color, roughness = .65) {
+  return new THREE.MeshStandardMaterial({
+    color, roughness, metalness: .08
+  });
+}
+
+function box(w,h,d,x,y,z,color,radius = 0) {
+  const geometry = radius
+    ? new RoundedBoxGeometry(w,h,d,3,radius)
+    : new THREE.BoxGeometry(w,h,d);
+
+  const mesh = new THREE.Mesh(
+    geometry,
+    typeof color === "number" ? material(color) : color
+  );
+
+  mesh.position.set(x,y,z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
+}
+
+function cylinder(rt,rb,h,x,y,z,color) {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(rt,rb,h,32),
+    material(color)
+  );
+
+  mesh.position.set(x,y,z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
+}
+
+function led(w,h,d,x,y,z) {
+  const mat = new THREE.MeshStandardMaterial({
+    color: RED,
+    emissive: RED,
+    emissiveIntensity: 3
+  });
+
+  const mesh = box(w,h,d,x,y,z,mat);
+  mesh.castShadow = false;
+  leds.push(mat);
+  return mesh;
+}
+
+function interactive(mesh, section, label) {
+  mesh.userData.section = section;
+  mesh.userData.label = label;
+  interactables.push(mesh);
+  return mesh;
+}
+
+function screen(w,h,x,y,z,texture) {
+  const plane = new THREE.Mesh(
+    new THREE.PlaneGeometry(w,h),
+    new THREE.MeshBasicMaterial({
+      map: texture,
+      toneMapped: false
+    })
+  );
+
+  plane.position.set(x,y,z);
+  scene.add(plane);
+  return plane;
+}
+
+function textureCanvas(w,h,paint) {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+
+  paint(ctx,w,h);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+// ROOM ARCHITECTURE
+
+box(10,.35,8,0,-.18,0,0xd4d4db,.08);
+
+box(10,5,.2,0,2.5,-4,0xe6e6ed);
+box(.2,5,8,-5,2.5,0,0xd1d1da);
+
+for(let i=0;i<20;i++) {
+  box(.008,.012,8,-4.75+i*.5,.008,0,0xbababf);
+}
+
+box(10,.16,.12,0,.1,-3.84,WHITE);
+box(.12,.16,8,-4.84,.1,0,WHITE);
+
+led(9.8,.055,.08,0,4.87,-3.87);
+led(.08,.055,7.8,-4.87,4.87,0);
+led(9.8,.055,.09,0,.21,-3.8);
+led(.09,.055,7.8,-4.8,.21,0);
+
+// GEOMETRIC RUG
+
+box(4.5,.035,3.6,.3,.035,1.05,0x25252e,.015);
+
+box(4.35,.04,.05,.3,.057,-.65,RED);
+box(4.35,.04,.05,.3,.057,2.75,RED);
+box(.05,.04,3.4,-1.85,.057,1.05,RED);
+box(.05,.04,3.4,2.45,.057,1.05,RED);
+
+// GAMING DESK
+
+box(4.7,.16,1.55,.65,1.25,-2.78,WHITE,.05);
+
+for(const x of [-1.42,2.72]) {
+  box(.16,1.25,1.35,x,.63,-2.78,WHITE,.04);
+}
+
+led(4.6,.045,.06,.65,1.17,-2);
+
+box(.65,1.02,1.2,2.18,.56,-2.83,WHITE,.04);
+
+for(let i=0;i<3;i++) {
+  box(.58,.27,.055,2.18,.25+i*.32,-2.2,0xd8d8dd,.02);
+  box(.22,.035,.04,2.18,.28+i*.32,-2.15,BLACK);
+}
+
+// MAIN DISPLAY
+
+box(.22,.65,.18,.45,1.65,-3.09,BLACK);
+box(.8,.07,.46,.45,1.38,-3.02,BLACK,.03);
+
+interactive(
+  box(2.55,1.4,.15,.45,2.29,-3.05,BLACK,.06),
+  "work","▶ Featured Work"
+);
+
+const monitorTexture = textureCanvas(1024,560,(ctx,w,h) => {
+  const gradient = ctx.createLinearGradient(0,0,w,h);
+  gradient.addColorStop(0,"#090910");
+  gradient.addColorStop(1,"#650015");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,w,h);
+
+  ctx.strokeStyle = "#ff173a";
+  ctx.lineWidth = 4;
+
+  for(let i=0;i<18;i++) {
+    ctx.beginPath();
+    ctx.arc(790,280,40+i*22,0,Math.PI*2);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 150px Arial";
+  ctx.fillText("DK.",65,245);
+
+  ctx.font = "bold 46px Arial";
+  ctx.fillText("DAMIKULSTUDIOS",70,330);
+
+  ctx.fillStyle = "#ff3150";
+  ctx.font = "bold 28px Arial";
+  ctx.fillText("▶  EXPLORE MY WORK",75,430);
+});
+
+interactive(
+  screen(2.4,1.25,.45,2.29,-2.969,monitorTexture),
+  "work","▶ Featured Work"
+);
+
+// KEYBOARD AND MOUSE
+
+interactive(
+  box(1.5,.065,.45,.38,1.38,-2.31,BLACK,.025),
+  "skills","Creative Skills"
+);
+
+for(let row=0;row<4;row++) {
+  for(let col=0;col<13;col++) {
+    interactive(
+      box(.086,.035,.072,
+          -.27+col*.108,1.43,-2.47+row*.098,
+          row===0 ? RED : WHITE,.008),
+      "skills","Creative Skills"
+    );
+  }
+}
+
+box(.24,.12,.36,1.44,1.4,-2.34,WHITE,.05);
+
+// GAMING CONSOLE
+
+interactive(
+  box(.44,.94,.68,-1.02,1.8,-2.94,BLACK,.05),
+  "skills","🎮 Skills & Tools"
+);
+
+for(const x of [-1.26,-.78]) {
+  interactive(
+    box(.09,1.06,.75,x,1.86,-2.94,WHITE,.04),
+    "skills","🎮 Skills & Tools"
+  );
+}
+
+led(.05,.86,.025,-.84,1.85,-2.58);
+
+// GAME CONTROLLER
+
+interactive(
+  box(.61,.14,.31,-.97,1.43,-2.24,BLACK,.065),
+  "skills","🎮 Skills & Tools"
+);
+
+for(const x of [-1.19,-.75]) {
+  interactive(
+    box(.19,.17,.35,x,1.43,-2.17,WHITE,.08),
+    "skills","🎮 Skills & Tools"
+  );
+}
+
+for(const x of [-1.1,-.86]) {
+  cylinder(.055,.055,.055,x,1.54,-2.23,RED);
+}
+
+// CONTACT PHONE
+
+interactive(
+  box(.35,.65,.08,2.51,1.69,-2.39,BLACK,.035),
+  "contact","Contact Me"
+);
+
+const phoneTexture = textureCanvas(256,480,(ctx,w,h) => {
+  ctx.fillStyle = "#ff1636";
+  ctx.fillRect(0,0,w,h);
+
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "center";
+  ctx.font = "bold 120px Arial";
+  ctx.fillText("@",128,245);
+
+  ctx.font = "bold 28px Arial";
+  ctx.fillText("CONTACT",128,330);
+});
+
+interactive(
+  screen(.29,.58,2.51,1.69,-2.345,phoneTexture),
+  "contact","Contact Me"
+);
+
+// GAMING CHAIR
+
+cylinder(.45,.52,.09,.55,.15,-.8,BLACK);
+cylinder(.095,.095,.8,.55,.53,-.8,BLACK);
+
+box(1.05,.24,1.05,.55,.97,-.8,BLACK,.1);
+box(.89,.12,.88,.55,1.1,-.8,RED,.055);
+
+const backrest = box(
+  1.07,1.53,.24,.55,1.72,-.29,WHITE,.11
+);
+
+backrest.rotation.x = .1;
+
+box(.77,1.15,.12,.55,1.74,-.14,BLACK,.05);
+
+box(.66,.27,.16,.55,2.2,-.06,RED,.06);
+
+for(const x of [0,1.1]) {
+  box(.085,.45,.14,x,1.19,-.8,BLACK);
+  box(.16,.105,.65,x,1.43,-.81,WHITE,.045);
+}
+
+// BED
+
+box(2.65,.48,3.9,-3.25,.29,.84,WHITE,.12);
+box(2.53,.39,3.8,-3.25,.69,.84,0xe7e7ec,.15);
+
+box(2.52,.22,2.36,-3.25,.96,1.52,RED,.1);
+
+box(2.51,.25,.37,-3.25,.99,.38,0xff5868,.08);
+
+box(2.7,1.32,.22,-3.25,.76,-1.17,WHITE,.08);
+
+for(const x of [-3.84,-2.67]) {
+  box(1.04,.23,.67,x,1,-.58,WHITE,.1);
+}
+
+led(2.5,.045,.07,-3.25,.17,2.81);
+
+// FRAMED PORTRAIT
+
+const frame = interactive(
+  box(1.92,2.35,.13,-3.27,3.01,-3.78,BLACK,.04),
+  "about","About Dami Kul"
+);
+
+const portraitTexture =
+  new THREE.TextureLoader().load("portrait.jpg");
+
+portraitTexture.colorSpace = THREE.SRGBColorSpace;
+portraitTexture.repeat.set(.74,1);
+portraitTexture.offset.set(.13,0);
+
+interactive(
+  screen(1.75,2.17,-3.27,3.01,-3.705,portraitTexture),
+  "about","About Dami Kul"
+);
+
+led(1.88,.05,.06,-3.27,1.78,-3.68);
+
+// WALL SIGN
+
+const signTexture = textureCanvas(1200,220,(ctx,w,h) => {
+  ctx.fillStyle = "#141419";
+  ctx.fillRect(0,0,w,h);
+
+  ctx.fillStyle = "#ff1739";
+  ctx.font = "bold 76px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("DAMIKULSTUDIOS",600,105);
+
+  ctx.fillStyle = "white";
+  ctx.font = "30px Arial";
+  ctx.fillText("SKY IS THE STARTING POINT",600,175);
+});
+
+box(4.1,.85,.09,.65,3.96,-3.79,BLACK,.04);
+screen(4,.76,.65,3.96,-3.74,signTexture);
+
+// BOOKSHELF
+
+for(const x of [3.25,4.68]) {
+  interactive(
+    box(.12,3.4,.86,x,1.72,-3.38,WHITE,.025),
+    "experience","Education & Experience"
+  );
+}
+
+for(let i=0;i<5;i++) {
+  interactive(
+    box(1.55,.11,.86,3.965,.15+i*.82,-3.38,WHITE),
+    "experience","Education & Experience"
+  );
+}
+
+for(let row=0;row<3;row++) {
+  for(let i=0;i<6;i++) {
+    const height = .35+(i%3)*.105;
+
+    interactive(
+      box(.15,height,.44,
+          3.52+i*.18,
+          .208+row*.82+height/2,
+          -3.24,
+          [RED,BLACK,0x9696a4,WHITE][(i+row)%4]),
+      "experience","Education & Experience"
+    );
+  }
+}
+
+// ACHIEVEMENT TROPHY
+
+const gold = 0xffc352;
+
+interactive(
+  cylinder(.32,.135,.36,3.96,3.68,-3.35,gold),
+  "achievement","Yapper Collaboration"
+);
+
+interactive(
+  cylinder(.06,.06,.18,3.96,3.42,-3.35,gold),
+  "achievement","Yapper Collaboration"
+);
+
+interactive(
+  box(.5,.12,.4,3.96,3.32,-3.35,BLACK,.025),
+  "achievement","Yapper Collaboration"
+);
+
+// RESUME FOLDER
+
+interactive(
+  box(.92,.075,.63,3.96,2.73,-3.27,RED,.02),
+  "resume","Download Résumé"
+);
+
+interactive(
+  box(.84,.035,.55,3.96,2.8,-3.27,WHITE),
+  "resume","Download Résumé"
+);
+
+// CITY WINDOW
+
+box(.13,2.44,3.55,-4.82,3.23,1.16,BLACK,.04);
+
+const skylineTexture = textureCanvas(1024,650,(ctx,w,h) => {
+  const sky = ctx.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,"#080a28");
+  sky.addColorStop(1,"#a10e35");
+
+  ctx.fillStyle = sky;
+  ctx.fillRect(0,0,w,h);
+
+  for(let i=0;i<150;i++) {
+    ctx.fillStyle = "#ffffff99";
+    ctx.fillRect(Math.random()*w,Math.random()*350,2,2);
+  }
+
+  ctx.fillStyle = "#fff1e7";
+  ctx.beginPath();
+  ctx.arc(770,140,57,0,Math.PI*2);
+  ctx.fill();
+
+  for(let i=0;i<25;i++) {
+    const x = i*45;
+    const height = 100+Math.random()*300;
+
+    ctx.fillStyle = i%2 ? "#12122a" : "#090a1b";
+    ctx.fillRect(x,h-height,55,height);
+
+    for(let y=h-height+15;y<h;y+=24) {
+      for(let k=0;k<3;k++) {
+        if(Math.random()>.5) {
+          ctx.fillStyle = Math.random()>.5
+            ? "#f9d7a0" : "#ff3150";
+          ctx.fillRect(x+7+k*14,y,7,10);
+        }
+      }
+    }
+  }
+});
+
+const windowPlane =
+  screen(3.36,2.25,-4.745,3.23,1.16,skylineTexture);
+
+windowPlane.rotation.y = Math.PI/2;
+
+box(.08,2.32,.07,-4.7,3.23,1.16,BLACK);
+box(.08,.07,3.4,-4.7,3.23,1.16,BLACK);
+
+// RGB LIGHTING
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x665466,1.7));
+
+const keyLight = new THREE.DirectionalLight(0xffffff,2.25);
+keyLight.position.set(3,9,5);
+keyLight.castShadow = true;
+
+keyLight.shadow.mapSize.set(1024,1024);
+keyLight.shadow.camera.left = -8;
+keyLight.shadow.camera.right = 8;
+keyLight.shadow.camera.top = 8;
+keyLight.shadow.camera.bottom = -8;
+
+scene.add(keyLight);
+
+const rgbLights = [];
+
+for(const [x,y,z] of [
+  [0,3,-2.8],
+  [-3.6,1.2,2.3],
+  [-4,4,-2.5],
+  [3.45,2.7,-2.5]
+]) {
+  const light = new THREE.PointLight(RED,8,6);
+  light.position.set(x,y,z);
+  scene.add(light);
+  rgbLights.push(light);
+}
+
+let redMode = true;
+
+document.getElementById("lights").onclick = () => {
+  redMode = !redMode;
+
+  const color = redMode ? RED : 0xffffff;
+
+  for(const mat of leds) {
+    mat.color.setHex(color);
+    mat.emissive.setHex(color);
+  }
+
+  for(const light of rgbLights) {
+    light.color.setHex(color);
+    light.intensity = redMode ? 8 : 4;
+  }
+
+  document.getElementById("lights").textContent =
+    redMode ? "☼ RGB" : "☼ White";
+};
+
+// CAMERA AND ENTRANCE
+
+function defaultPosition() {
+  const aspect = innerWidth / innerHeight;
+  const scale = Math.max(1, 1.42 / aspect);
+
+  return new THREE.Vector3(
+    7*scale,
+    1.4+6.2*scale,
+    11*scale
+  );
+}
+
+let entering = false;
+let startTime = 0;
+
+const reducedMotion =
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resetView() {
+  entering = false;
+  controls.enabled = true;
+  controls.target.set(0,1.4,0);
+  controls.maxDistance = Math.max(
+    32, defaultPosition().length()*1.4
+  );
+
+  camera.position.copy(defaultPosition());
+  controls.update();
+}
+
+resetView();
+
+document.getElementById("reset").onclick = resetView;
+
+window.enterRoom = () => {
+  resetView();
+
+  document.getElementById("hint").textContent =
+    "Drag to rotate · Scroll or pinch to zoom · Select an object";
+
+  if(!reducedMotion) {
+    entering = true;
+    controls.enabled = false;
+    startTime = performance.now();
+  }
+};
+
+if(document.getElementById("hud").classList.contains("active")) {
+  window.enterRoom();
+}
+
+// INTERACTIVE OBJECT SELECTION
+
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+const tooltip = document.getElementById("tooltip");
+let down = null;
+let dragged = false;
+
+function pick(event) {
+  const rect = renderer.domElement.getBoundingClientRect();
+
+  pointer.x = ((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y = -((event.clientY-rect.top)/rect.height)*2+1;
+
+  raycaster.setFromCamera(pointer,camera);
+
+  const results = raycaster.intersectObjects(
+    scene.children,false
+  );
+
+  return results.length
+    ? results[0].object : null;
+}
+
+renderer.domElement.addEventListener("pointerdown",event => {
+  if(down) {
+    dragged = true;
+    return;
+  }
+
+  down = { x:event.clientX, y:event.clientY };
+  dragged = false;
+});
+
+renderer.domElement.addEventListener("pointermove",event => {
+  if(down && Math.hypot(
+    event.clientX-down.x,
+    event.clientY-down.y
+  )>7) {
+    dragged = true;
+  }
+
+  if(event.pointerType !== "mouse" || dragged) {
+    tooltip.style.display = "none";
+    return;
+  }
+
+  const object = pick(event);
+
+  if(object?.userData.section) {
+    tooltip.textContent = object.userData.label;
+    tooltip.style.display = "block";
+
+    tooltip.style.left =
+      Math.min(event.clientX+15, innerWidth-190)+"px";
+
+    tooltip.style.top = event.clientY+15+"px";
+
+    renderer.domElement.style.cursor = "pointer";
+  } else {
+    tooltip.style.display = "none";
+    renderer.domElement.style.cursor = "grab";
+  }
+});
+
+renderer.domElement.addEventListener("pointerup",event => {
+  if(down && !dragged && !entering) {
+    const object = pick(event);
+
+    if(object?.userData.section) {
+      window.showPanel(object.userData.section);
+      tooltip.style.display = "none";
+    }
+  }
+
+  down = null;
+  dragged = false;
+});
+
+renderer.domElement.addEventListener("pointercancel",() => {
+  down = null;
+  dragged = false;
+});
+
+renderer.domElement.addEventListener("pointerleave",() => {
+  tooltip.style.display = "none";
+});
+
+// RESPONSIVE RENDERING
+
+window.addEventListener("resize",() => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+  resetView();
+});
+
+function animate(time) {
+  requestAnimationFrame(animate);
+
+  if(!document.getElementById("hud")
+    .classList.contains("active")) return;
+
+  if(entering) {
+    const progress = Math.min((time-startTime)/1800,1);
+    const ease = 1-Math.pow(1-progress,3);
+
+    const end = defaultPosition();
+    const start = end.clone().multiplyScalar(1.45);
+
+    camera.position.lerpVectors(start,end,ease);
+    camera.lookAt(controls.target);
+
+    if(progress>=1) {
+      entering = false;
+      controls.enabled = true;
+    }
+  } else {
+    controls.update();
+  }
+
+  renderer.render(scene,camera);
+}
+
+requestAnimationFrame(animate);
+
+} catch(error) {
+
+  console.error("3D room unavailable:",error);
+
+  const fallback = () => {
+    document.getElementById("hint").textContent =
+      "3D view unavailable. Explore the portfolio using the menu below.";
+  };
+
+  window.enterRoom = fallback;
+  fallback();
+
+}
+</script>
+
+</body>
+</html>
